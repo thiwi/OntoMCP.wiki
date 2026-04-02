@@ -35,8 +35,6 @@ CLI usage options:
 
 - From source checkout (always available):
   - `node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack`
-- Via npm (`npx`):
-  - `npx ontomcp lint /absolute/path/to/ontology-pack`
 
 ## 2) CLI lint mode (optional CI gate)
 
