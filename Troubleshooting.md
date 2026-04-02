@@ -14,19 +14,7 @@ Fix:
    - `cd /absolute/path/to/OntoMCP && npm install && npm run build`
 2. Run the built CLI directly if global linking is not configured:
    - `node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack`
-3. If using npm package execution, verify that the package is published and `bin` resolution works in your environment.
-
-## 0a) `npx ontomcp ...` fails (`404` or package not found)
-
-Symptoms:
-
-- `npx` cannot resolve `ontomcp`.
-
-Fix:
-
-1. Run from source checkout instead:
-   - `node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack`
-2. Or publish/install the package first, then retry `npx ontomcp ...`.
+3. If using npm package execution, verify `bin` resolution in your environment.
 
 ## 0b) `Unknown option: ...` from lint command
 
