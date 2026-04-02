@@ -9,6 +9,7 @@ This wiki provides a practical getting-started guide for OntoMCP:
 
 ## Further Reading
 
+- [Why OntoMCP?](Why-OntoMCP)
 - [Troubleshooting](Troubleshooting)
 
 ## 1) Start OntoMCP
