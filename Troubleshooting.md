@@ -2,6 +2,20 @@
 
 This page covers the most common issues when using OntoMCP with VS Code MCP.
 
+## 0) `ontomcp lint` command not found
+
+Symptoms:
+
+- `ontomcp: command not found`
+
+Fix:
+
+1. Build OntoMCP first:
+   - `cd /absolute/path/to/OntoMCP && npm install && npm run build`
+2. Run the built CLI directly if global linking is not configured:
+   - `node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack`
+3. If using npm package execution, verify `bin` resolution in your environment.
+
 ## 1) `ontoMcp` is not visible in VS Code
 
 Symptoms:
@@ -99,11 +113,24 @@ Fix:
 2. Restart the MCP server in VS Code.
 3. Check terminal output for startup logs.
 
-## 7) Quick verification flow
+## 7) Lint fails in CI with `--fail-on-warnings`
+
+Symptoms:
+
+- CI step exits with code `1` after lint report shows warnings.
+
+Fix:
+
+1. Keep `--fail-on-warnings` if you want strict quality gates.
+2. Address ontology warnings first (for example unsupported semantics).
+3. If your pipeline is advisory-only, run lint without `--fail-on-warnings`.
+
+## 8) Quick verification flow
 
 1. `list_ontology_packs`
 2. `list_domain_entities`
 3. `get_entity_schema` for one entity from step 2
 4. Optional: `validate_payload_against_ontology`
+5. Optional: `node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack --fail-on-warnings`
 
 If steps 1 and 2 work, server connectivity and ontology path are usually correct.

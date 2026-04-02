@@ -56,6 +56,12 @@ In practice, this is fragile.
 
 OntoMCP provides a stable contract for agents: query tools, schema artifacts, and validation endpoints designed for implementation workflows.
 
+## 6) CI-friendly ontology quality gates
+
+OntoMCP is not only a runtime MCP server; it also supports CLI lint workflows.
+
+With `ontomcp lint <ontologyDir> --fail-on-warnings`, teams can fail CI early when ontology warnings are introduced, instead of discovering semantic drift later during implementation.
+
 ## Practical takeaway
 
 Use raw ontology files as the source of truth for domain modeling, and use OntoMCP as the execution layer that converts that truth into reliable build-time and runtime artifacts for AI-assisted development.

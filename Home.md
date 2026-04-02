@@ -3,6 +3,7 @@
 This wiki provides a practical getting-started guide for OntoMCP:
 
 - Start OntoMCP locally
+- Use OntoMCP as a CLI ontology linter
 - Organize ontology packs
 - Integrate OntoMCP with VS Code (MCP)
 - Run ontology queries without implementing application code
@@ -30,7 +31,25 @@ npm run start
 
 The server runs over `stdio` and loads an ontology pack from the configured ontology directory.
 
-## 2) Where to place ontology packs
+## 2) CLI lint mode (optional CI gate)
+
+You can lint ontology packs from the CLI:
+
+```bash
+# report warnings
+node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack
+
+# fail on warnings (for CI)
+node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack --fail-on-warnings
+```
+
+Command behavior:
+
+- Exit code `0`: no lint failure
+- Exit code `1`: warnings found with `--fail-on-warnings` (or runtime failure)
+- Exit code `2`: invalid CLI usage
+
+## 3) Where to place ontology packs
 
 Recommended structure inside the OntoMCP repository:
 
@@ -43,7 +62,7 @@ You can also point OntoMCP to any external ontology directory:
 ONTOLOGY_DIR=/absolute/path/to/ontology-pack npm run start
 ```
 
-## 3) VS Code integration (MCP)
+## 4) VS Code integration (MCP)
 
 Create `.vscode/mcp.json` in your project and register OntoMCP as a `stdio` MCP server.
 
@@ -75,7 +94,7 @@ After this, an agent in VS Code can call OntoMCP tools such as:
 
 ![VS Code MCP config and prompt](images/scrn1.png)
 
-## 4) Simple ontology query (no code implementation)
+## 5) Simple ontology query (no code implementation)
 
 Example prompt:
 
@@ -87,7 +106,7 @@ Typical result includes metadata like `pack_id`, `entity_count`, `warning_count`
 
 ![Simple ontology query](images/scrn3.png)
 
-## 5) Schema view in a sample app
+## 6) Schema view in a sample app
 
 A minimal sample app can call `get_entity_schema` and render the returned JSON Schema in the UI.
 
@@ -95,7 +114,7 @@ A minimal sample app can call `get_entity_schema` and render the returned JSON S
 
 ![Schema in sample app](images/scrn2.png)
 
-## 6) Useful prompts
+## 7) Useful prompts
 
 - "Use MCP server `ontoMcp` and list all available ontology entities."
 - "Call `get_entity_schema` for `Card` and summarize required vs optional fields."
