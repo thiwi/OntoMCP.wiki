@@ -41,6 +41,10 @@ node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack
 
 # fail on warnings (for CI)
 node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack --fail-on-warnings
+
+# explicit boolean forms
+node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack --fail-on-warnings=true
+node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack --fail-on-warnings=false
 ```
 
 Command behavior:
@@ -48,6 +52,12 @@ Command behavior:
 - Exit code `0`: no lint failure
 - Exit code `1`: warnings found with `--fail-on-warnings` (or runtime failure)
 - Exit code `2`: invalid CLI usage
+
+Lint UX behavior:
+
+- unknown options fail with a clear message (`Unknown option: ...`)
+- fatal lint errors are shown as concise text (`Lint failed: ...`)
+- set `ONTOMCP_DEBUG=1` to include stacktraces
 
 ## 3) Where to place ontology packs
 

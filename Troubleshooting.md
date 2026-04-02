@@ -16,6 +16,20 @@ Fix:
    - `node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack`
 3. If using npm package execution, verify `bin` resolution in your environment.
 
+## 0b) `Unknown option: ...` from lint command
+
+Symptoms:
+
+- Lint exits with code `2` and prints `Unknown option: --...`.
+
+Fix:
+
+1. Use only supported options:
+   - `--fail-on-warnings`
+   - `--fail-on-warnings=true`
+   - `--fail-on-warnings=false`
+2. Remove unsupported flags such as `-v` or custom options.
+
 ## 1) `ontoMcp` is not visible in VS Code
 
 Symptoms:
@@ -124,6 +138,18 @@ Fix:
 1. Keep `--fail-on-warnings` if you want strict quality gates.
 2. Address ontology warnings first (for example unsupported semantics).
 3. If your pipeline is advisory-only, run lint without `--fail-on-warnings`.
+
+## 7b) Need stacktrace for lint failures
+
+Symptoms:
+
+- Lint shows only concise fatal message (`Lint failed: ...`), but you need full stack details.
+
+Fix:
+
+```bash
+ONTOMCP_DEBUG=1 node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack --fail-on-warnings
+```
 
 ## 8) Quick verification flow
 
