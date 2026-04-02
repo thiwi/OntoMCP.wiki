@@ -1,20 +1,20 @@
 # OntoMCP Troubleshooting
 
-Diese Seite sammelt die häufigsten Probleme bei OntoMCP + VS Code MCP.
+This page covers the most common issues when using OntoMCP with VS Code MCP.
 
-## 1) `ontoMcp` wird in VS Code nicht gefunden
+## 1) `ontoMcp` is not visible in VS Code
 
-Symptome:
+Symptoms:
 
-- In Codex/Chat sind keine OntoMCP-Tools sichtbar.
+- OntoMCP tools are not available in Codex/Chat.
 
 Checks:
 
-1. Datei `.vscode/mcp.json` existiert im geöffneten Workspace.
-2. Der Servername ist korrekt (`ontoMcp`).
-3. JSON ist gültig (keine fehlenden Kommas/Klammern).
+1. `.vscode/mcp.json` exists in the workspace you opened.
+2. The server name is exactly `ontoMcp`.
+3. The JSON is valid (no missing commas/braces).
 
-Referenz:
+Reference:
 
 ```json
 {
@@ -22,88 +22,88 @@ Referenz:
     "ontoMcp": {
       "type": "stdio",
       "command": "node",
-      "args": ["/Users/<you>/Code/OntoMCP/dist/index.js"],
+      "args": ["/absolute/path/to/OntoMCP/dist/index.js"],
       "env": {
-        "ONTOLOGY_DIR": "/Users/<you>/Code/OntoMCP/examples/ontologies/retail-banking"
+        "ONTOLOGY_DIR": "/absolute/path/to/OntoMCP/examples/ontologies/retail-banking"
       }
     }
   }
 }
 ```
 
-## 2) Server startet nicht (`dist/index.js` fehlt)
+## 2) Server fails to start (`dist/index.js` missing)
 
-Symptome:
+Symptoms:
 
-- Fehler wie `Cannot find module .../dist/index.js`.
+- Errors like `Cannot find module .../dist/index.js`.
 
 Fix:
 
 ```bash
-cd /Users/<you>/Code/OntoMCP
+cd /absolute/path/to/OntoMCP
 npm install
 npm run build
 ```
 
-Danach prüfen, ob `dist/index.js` vorhanden ist.
+Then verify that `dist/index.js` exists.
 
-## 3) Falsches oder leeres Ontologie-Verzeichnis
+## 3) Wrong or empty ontology directory
 
-Symptome:
+Symptoms:
 
-- `list_ontology_packs` zeigt nichts oder unerwartete Inhalte.
-- `Unknown entity: <Name>` trotz erwarteter Entity.
-
-Fix:
-
-1. `ONTOLOGY_DIR` in `.vscode/mcp.json` prüfen.
-2. Sicherstellen, dass dort `.ttl`-Dateien liegen.
-3. Mit `list_ontology_packs` und `list_domain_entities` gegenprüfen.
-
-## 4) `Unknown entity` bei `get_entity_schema`
-
-Symptome:
-
-- Tool-Fehler: `Unknown entity: ...`
+- `list_ontology_packs` returns empty or unexpected results.
+- `Unknown entity: <Name>` for entities you expected.
 
 Fix:
 
-1. Erst `list_domain_entities` aufrufen.
-2. Entity-Name exakt aus der Liste übernehmen (Groß-/Kleinschreibung beachten).
-3. Dann `get_entity_schema` erneut aufrufen.
+1. Check `ONTOLOGY_DIR` in `.vscode/mcp.json`.
+2. Make sure `.ttl` files exist in that directory.
+3. Verify with `list_ontology_packs` and `list_domain_entities`.
 
-## 5) Node-Version zu alt
+## 4) `Unknown entity` from `get_entity_schema`
 
-Symptome:
+Symptoms:
 
-- Startfehler beim OntoMCP-Server oder im Beispielprojekt.
+- Tool error: `Unknown entity: ...`
 
 Fix:
 
-- Node.js LTS (oder neuer) verwenden.
-- Version prüfen:
+1. Call `list_domain_entities` first.
+2. Copy the entity name exactly from that list (case-sensitive).
+3. Call `get_entity_schema` again.
+
+## 5) Node.js version is too old
+
+Symptoms:
+
+- Runtime errors when starting OntoMCP or a sample app.
+
+Fix:
+
+- Use Node.js LTS (or newer).
+- Check version:
 
 ```bash
 node -v
 ```
 
-## 6) Änderungen in `mcp.json` greifen nicht
+## 6) Changes to `mcp.json` do not apply
 
-Symptome:
+Symptoms:
 
-- Trotz Anpassungen nutzt VS Code alte Pfade/Werte.
+- VS Code keeps using old paths/values after edits.
 
 Fix:
 
-1. VS Code Fenster neu laden (`Developer: Reload Window`).
-2. MCP-Server in VS Code stoppen/starten.
-3. Terminal-Output auf Start-Logs prüfen.
+1. Reload VS Code window (`Developer: Reload Window`).
+2. Restart the MCP server in VS Code.
+3. Check terminal output for startup logs.
 
-## 7) Schnelltest in der richtigen Reihenfolge
+## 7) Quick verification flow
 
 1. `list_ontology_packs`
 2. `list_domain_entities`
-3. `get_entity_schema` für eine Entity aus Schritt 2
+3. `get_entity_schema` for one entity from step 2
 4. Optional: `validate_payload_against_ontology`
 
-Wenn Schritt 1 und 2 funktionieren, sind Serververbindung und Ontologiepfad in der Regel korrekt.
+If steps 1 and 2 work, server connectivity and ontology path are usually correct.

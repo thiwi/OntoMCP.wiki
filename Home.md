@@ -1,53 +1,52 @@
 # OntoMCP Wiki
 
-Diese Seite zeigt den schnellen Einstieg in OntoMCP:
+This wiki provides a practical getting-started guide for OntoMCP:
 
-- OntoMCP lokal starten
-- Ontologien ablegen
-- Integration in VS Code (MCP)
-- Beispielabfragen ohne Code-Implementierung
+- Start OntoMCP locally
+- Organize ontology packs
+- Integrate OntoMCP with VS Code (MCP)
+- Run ontology queries without implementing application code
 
-## Weiterführend
+## Further Reading
 
 - [Troubleshooting](Troubleshooting)
 
-## 1) OntoMCP starten
+## 1) Start OntoMCP
 
-Voraussetzungen:
+Prerequisites:
 
-- Node.js (empfohlen: aktuelle LTS)
-- Lokales Repo, z. B. `~/Code/OntoMCP`
+- Node.js (recommended: current LTS)
+- Local clone of the OntoMCP repository
 
-Start:
+Start command sequence:
 
 ```bash
-cd ~/Code/OntoMCP
+cd /absolute/path/to/OntoMCP
 npm install
 npm run build
 npm run start
 ```
 
-Der Server läuft dann auf `stdio` und lädt standardmäßig eine Ontologie aus dem Repo (falls vorhanden).
+The server runs over `stdio` and loads an ontology pack from the configured ontology directory.
 
-## 2) Wo kommen die Ontologien hin?
+## 2) Where to place ontology packs
 
-Empfohlen:
+Recommended structure inside the OntoMCP repository:
 
-- Lege Ontologien als Pack unter `examples/ontologies/<pack-name>` ab.
-- Beispielstruktur:
-  - `examples/ontologies/retail-banking/retail-banking.ttl`
+- `examples/ontologies/<pack-name>/`
+- Example: `examples/ontologies/retail-banking/retail-banking.ttl`
 
-Alternativ kannst du ein beliebiges Verzeichnis nutzen und den Pfad explizit setzen:
+You can also point OntoMCP to any external ontology directory:
 
 ```bash
-ONTOLOGY_DIR=/absolute/path/to/your-ontology-pack npm run start
+ONTOLOGY_DIR=/absolute/path/to/ontology-pack npm run start
 ```
 
-## 3) VS Code Integration (MCP)
+## 3) VS Code integration (MCP)
 
-Lege in deinem Projekt eine Datei `.vscode/mcp.json` an und registriere den OntoMCP-Server als `stdio`-Server.
+Create `.vscode/mcp.json` in your project and register OntoMCP as a `stdio` MCP server.
 
-Beispiel:
+Example:
 
 ```json
 {
@@ -55,42 +54,47 @@ Beispiel:
     "ontoMcp": {
       "type": "stdio",
       "command": "node",
-      "args": ["/Users/<you>/Code/OntoMCP/dist/index.js"],
+      "args": ["/absolute/path/to/OntoMCP/dist/index.js"],
       "env": {
-        "ONTOLOGY_DIR": "/Users/<you>/Code/OntoMCP/examples/ontologies/retail-banking"
+        "ONTOLOGY_DIR": "/absolute/path/to/OntoMCP/examples/ontologies/retail-banking"
       }
     }
   }
 }
 ```
 
-Danach kann ein Agent in VS Code direkt MCP-Tools wie `list_ontology_packs`, `list_domain_entities`, `get_entity_schema` und `validate_payload_against_ontology` verwenden.
+After this, an agent in VS Code can call OntoMCP tools such as:
 
-### Screenshot: `mcp.json` + Beispiel-Prompt
+- `list_ontology_packs`
+- `list_domain_entities`
+- `get_entity_schema`
+- `validate_payload_against_ontology`
+
+### Screenshot: `mcp.json` + example prompt
 
 ![VS Code MCP config and prompt](images/scrn1.png)
 
-## 4) Einfache Ontologie-Abfrage (ohne Implementierung)
+## 4) Simple ontology query (no code implementation)
 
-Beispiel-Prompt für eine reine Abfrage:
+Example prompt:
 
 - "Query ontoMcp with `list_ontology_packs` and show me which ontology packs are available, including their metadata."
 
-Das Ergebnis zeigt z. B. den aktiven Pack und Metadaten (`pack_id`, `entity_count`, `warning_count`, `loaded_at`, `active`).
+Typical result includes metadata like `pack_id`, `entity_count`, `warning_count`, `loaded_at`, and `active`.
 
-### Screenshot: reine Ontologie-Abfrage
+### Screenshot: simple ontology query
 
 ![Simple ontology query](images/scrn3.png)
 
-## 5) Schema in einer Beispielanwendung anzeigen
+## 5) Schema view in a sample app
 
-Wenn eine einfache Beispiel-Webapp den MCP-Toolcall `get_entity_schema` ausführt, kann das resultierende JSON Schema direkt in der UI angezeigt werden.
+A minimal sample app can call `get_entity_schema` and render the returned JSON Schema in the UI.
 
-### Screenshot: Schema-Ansicht in der Beispielanwendung
+### Screenshot: schema displayed in sample app
 
 ![Schema in sample app](images/scrn2.png)
 
-## 6) Nützliche Prompts
+## 6) Useful prompts
 
 - "Use MCP server `ontoMcp` and list all available ontology entities."
 - "Call `get_entity_schema` for `Card` and summarize required vs optional fields."
