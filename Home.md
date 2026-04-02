@@ -31,6 +31,13 @@ npm run start
 
 The server runs over `stdio` and loads an ontology pack from the configured ontology directory.
 
+CLI usage options:
+
+- From source checkout (always available):
+  - `node /absolute/path/to/OntoMCP/dist/cli.js lint /absolute/path/to/ontology-pack`
+- Via npm (`npx`) after package publish:
+  - `npx ontomcp lint /absolute/path/to/ontology-pack`
+
 ## 2) CLI lint mode (optional CI gate)
 
 You can lint ontology packs from the CLI:
