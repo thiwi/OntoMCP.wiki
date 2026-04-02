@@ -7,6 +7,10 @@ Diese Seite zeigt den schnellen Einstieg in OntoMCP:
 - Integration in VS Code (MCP)
 - Beispielabfragen ohne Code-Implementierung
 
+## Weiterführend
+
+- [Troubleshooting](Troubleshooting)
+
 ## 1) OntoMCP starten
 
 Voraussetzungen:
@@ -91,4 +95,3 @@ Wenn eine einfache Beispiel-Webapp den MCP-Toolcall `get_entity_schema` ausführ
 - "Use MCP server `ontoMcp` and list all available ontology entities."
 - "Call `get_entity_schema` for `Card` and summarize required vs optional fields."
 - "Validate this payload with `validate_payload_against_ontology` for entity `Card`."
-
